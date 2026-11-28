@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dit Navn – Portfolio</title>
+<title>Mathies Dicko – Portfolio</title>
 <meta name="description" content="Digital design-student med fokus på UX og interaktive oplevelser.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+
 <style>
-  /* 1. FARVER OG SKRIFT – ret her, så ændrer hele siden sig */
   :root {
     --bg: #eef1fb;
     --ink: #1b1f3b;
@@ -18,152 +19,528 @@
     --line: #c9cfe8;
     --font: "Bricolage Grotesque", system-ui, sans-serif;
   }
+
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #15182e; --ink: #eef1fb; --muted: #a3a8cc; --line: #2e335a; }
+    :root {
+      --bg: #15182e;
+      --ink: #eef1fb;
+      --muted: #a3a8cc;
+      --line: #2e335a;
+    }
   }
 
   * { box-sizing: border-box; }
+
   html { scroll-behavior: smooth; }
+
   body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: var(--font); font-size: 1.0625rem; line-height: 1.6;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
-  main { max-width: 52rem; margin: 0 auto; padding: 0 1.5rem 4rem; }
-  a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
-  a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 
-  /* 2. TOPMENU */
-  nav { display: flex; gap: 1.5rem; justify-content: flex-end; padding: 1.5rem 0; }
+  main {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+  }
 
-  /* 3. HERO – navnet er det, man husker. Ret navn og tekst i HTML nedenfor */
-  .hero { padding: 4rem 0 5rem; }
+  a {
+    color: inherit;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.2em;
+  }
+
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  /* NAVIGATION */
+  nav {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: flex-end;
+    padding: 1.5rem 0;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 4rem 0 5rem;
+  }
+
   .hero h1 {
-    font-size: clamp(3rem, 12vw, 7.5rem); line-height: 0.95;
-    font-weight: 800; letter-spacing: -0.04em; margin: 0 0 1.5rem;
+    font-size: clamp(3rem, 12vw, 7.5rem);
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    margin: 0 0 1.5rem;
   }
-  .hero h1 span { display: inline-block; transition: transform 0.25s; }
-  .hero h1 span:hover { transform: translateY(-0.08em) rotate(-4deg); color: var(--accent); }
-  .hero p { max-width: 34rem; margin: 0; color: var(--muted); font-size: 1.25rem; }
 
-  h2 { font-size: 1.75rem; letter-spacing: -0.02em; margin: 0 0 1.5rem; }
-  section { padding: 2rem 0; }
+  .hero h1 span {
+    display: inline-block;
+    transition: transform 0.25s;
+  }
 
-  /* 4. PROJEKTER – hvert projekt er en <details>, som folder ud ved klik */
-  details { border-top: 1px solid var(--line); }
-  details:last-child { border-bottom: 1px solid var(--line); }
+  .hero h1 span:hover {
+    transform: translateY(-0.08em) rotate(-4deg);
+    color: var(--accent);
+  }
+
+  .hero p {
+    max-width: 34rem;
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.25rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.5rem;
+  }
+
+  section {
+    padding: 2rem 0;
+  }
+
+  /* PROJECTS */
+  details {
+    border-top: 1px solid var(--line);
+  }
+
+  details:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
   summary {
-    list-style: none; cursor: pointer; padding: 1.25rem 0;
-    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    list-style: none;
+    cursor: pointer;
+    padding: 1.25rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
   }
-  summary::-webkit-details-marker { display: none; }
-  summary strong { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
-  summary:hover strong { color: var(--accent); }
-  summary small { color: var(--muted); font-size: 0.95rem; }
-  summary::after { content: "+"; font-size: 1.5rem; color: var(--accent); }
-  details[open] summary::after { content: "–"; }
 
-  .project { padding: 0 0 2rem; display: grid; gap: 1.5rem; }
-  .project img, .project video, .project .placeholder {
-    width: 100%; aspect-ratio: 16 / 9; border-radius: 0.5rem; object-fit: cover;
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary strong {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  summary:hover strong {
+    color: var(--accent);
+  }
+
+  summary small {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  summary::after {
+    content: "+";
+    font-size: 1.5rem;
+    color: var(--accent);
+  }
+
+  details[open] summary::after {
+    content: "–";
+  }
+
+  .project {
+    padding: 0 0 2rem;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .project img,
+  .project video,
+  .project .placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 0.5rem;
+    object-fit: cover;
     background: linear-gradient(135deg, var(--line), var(--bg));
-    display: grid; place-items: center; color: var(--muted);
   }
-  .project h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
-  .project p { margin: 0; max-width: 40rem; }
 
-  /* 5. KONTAKT */
-  .contact a { font-size: 1.5rem; font-weight: 600; }
+  .project h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.05rem;
+  }
 
-  footer { color: var(--muted); font-size: 0.9rem; padding-top: 2rem; }
+  .project p {
+    margin: 0;
+    max-width: 40rem;
+  }
+
+  .step {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .step figure {
+    margin: 0;
+  }
+
+  .step h3 {
+    color: var(--accent);
+  }
+
+  .step + .step {
+    margin-top: 1rem;
+  }
+
+  /* PORTABLE RADIO – 2x2 GRID */
+  .radio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .radio-grid .step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  /* Viser hele billedet uden at beskære det, uanset format */
+  .radio-grid .step img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border-radius: 0.5rem;
+  }
+
+  .radio-grid .step + .step {
+    margin-top: 0;
+  }
+
+  /* CONTACT */
+  .contact a {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  footer {
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding-top: 2rem;
+  }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    .radio-grid {
+      grid-template-columns: 1fr;
+    }
+
+    summary {
+      flex-wrap: wrap;
+    }
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .hero h1 span { transition: none; }
+    html {
+      scroll-behavior: auto;
+    }
+
+    .hero h1 span {
+      transition: none;
+    }
   }
 </style>
 </head>
+
 <body>
 <main>
 
+  <!-- NAVIGATION -->
   <nav aria-label="Menu">
     <a href="#projekter">Projekter</a>
     <a href="#om-mig">Om mig</a>
     <a href="#kontakt">Kontakt</a>
   </nav>
 
-  <!-- HERO: skriv dit eget navn. Hvert bogstav ligger i en <span>, så de kan reagere på hover -->
+  <!-- HERO -->
   <header class="hero">
     <h1 aria-label="Mathies">
       <span>M</span><span>a</span><span>t</span><span>h</span><span>i</span><span>e</span><span>s</span>
     </h1>
-    <p>Jeg studerer digital design og interaktiv teknologi og laver brugervenlige digitale oplevelser. Jeg søger studiejob inden for UX/ui.</p>
+
+    <p>
+      Jeg studerer digital design og interaktiv teknologi
+      og laver brugervenlige digitale oplevelser.
+      Jeg søger studiejob inden for UX/UI.
+    </p>
   </header>
 
-  <!-- PROJEKTER: kopiér en <details>-blok for hvert projekt. Hold dig til 3-4 -->
+  <!-- PROJECTS -->
   <section id="projekter">
     <h2>Projekter</h2>
 
+    <!-- PORTABLE RADIO -->
     <details>
-      <summary><strong>portable radio</strong><small>UX-research, Figma · 2025</small></summary>
-      <div class="project">
-        <!-- Erstat .placeholder med: <img src="billeder/projekt1.jpg" alt="Beskriv billedet"> -->
-        <img src="billed/figma.PNG" alt="Skærmbillede af mit Figma-design">
-        <div><h3>Problemet</h3>Lave noget som kunne være til nytte på en rejse.<p>At la</p></div>
-        <div><h3>Processen</h3>started med reserch hvorefter jeg defineret et problem/behov. Jeg begynde at komme på mange forskelige designs både
-           med form,farve,materiale størelse osv. Da jeg ikke lavet en fysisk prototype
-            blev jeg nød til at forestille mig problemer der kunne forkomme 
-            og endte med at lave en reflektion over processen.<p></p></div>
-        <div><h3>Resultatet</h3><p>Jeg fik en forståelse for hvordan man designer til mennesker.
-          De forskelige trin, problemer og løsninger. Udover det blev jeg virkelig god til at bruge
-          figma og appens forskelige funktioner. <a href="#">Jeg kunne desværre ikke finde en god måde at fremvise figma fillen.</a></p></div>
+      <summary>
+        <strong>portable radio</strong>
+        <small>UX-research, Figma · 2025</small>
+      </summary>
+
+      <div class="project radio-grid">
+
+        <div class="step">
+          <figure>
+            <img src="billed/ideation.PNG"
+                 alt="Skærmbillede af mit Figma-design">
+          </figure>
+
+          <div>
+            <h3>1. Research og problemet</h3>
+            <p>
+              Jeg startede med at sketche en hel masse, for at finde design, materiale, form og andet.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <figure>
+            <img src="billed/materiale.png"
+                 alt="Skitser af radioen">
+          </figure>
+
+          <div>
+            <h3>2. Figma-design</h3>
+            <p>
+              Nu begyndte jeg at lave designs i figma, dette hjalp mig med at forstille mig det endelige produkt, og om de design jeg havde i tankerne gav mening.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <figure>
+            <img src="billed/problem.png"
+                 alt="Det valgte radiodesign">
+          </figure>
+
+          <div>
+            <h3>3. Det valgte design</h3>
+            <p>
+              Da jeg desværre ikke lavet fysiske prototyper, blev jeg nød til at forstille mig problemer der kunne opstå.
+              Det var lidt arveligt at jeg ikke kunne få noget feedback, men var stadig en vigtigt del af processen, da jeg self fandt på ret mange ting.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <figure>
+            <img src="billed/final.png"
+                 alt="Det endelige radiodesign">
+          </figure>
+
+          <div>
+            <h3>4. Resultatet</h3>
+            <p>
+              Jeg fik en forståelse for, hvordan man designer
+              til mennesker: de forskellige trin, problemer
+              og løsninger. Udover det blev jeg virkelig god
+              til at bruge Figma og appens forskellige funktioner.
+            </p>
+          </div>
+        </div>
+
       </div>
     </details>
 
+    <!-- SLEEPING BEAR -->
     <details>
-      <summary><strong>sleeping bear</strong><small>Interaktiv prototype · 2026</small></summary>
+      <summary>
+        <strong>sleeping bear</strong>
+        <small>Interaktiv prototype · 2026</small>
+      </summary>
+
       <div class="project">
-        <!-- VIDEO: læg filen i en mappe kaldet "videoer". Brug helst .mp4 under 20 MB -->
+
         <video controls preload="metadata" playsinline>
           <source src="video/bear.mp4" type="video/mp4">
           Din browser kan ikke afspille videoen.
         </video>
-        <div><h3>Projekted</h3><p>Lave et objekt om til noget der virker levende, men stadig har en funktion.</p></div>
-        <div><h3>tekniske</h3>Jeg bygget et fysisk kresløb hvor jeg derefter kodet de enkelte delle i arduino, til deres spesifikke funktion. <p>Skriv her.</p></div>
-        <div><h3>Processen</h3><p>Der var meget ideation, trial and error og en masse feedback på problemer jeg havde, eller ting jeg kunne gøre bedre.</p></div>
-        <div><h3>Reflektion</h3><p>Skriv her. <a href="pdf/computing.pdf" target="_blank" rel="noopener">Læs rapporten som PDF</a></p></div>
+
+        <div>
+          <h3>Projektet</h3>
+          <p>
+            Lave et objekt om til noget der virker levende,
+            men stadig har en funktion.
+          </p>
+        </div>
+
+        <div>
+          <h3>Tekniske</h3>
+          <p>
+            Jeg byggede et fysisk kredsløb, hvor jeg derefter
+            kodede de enkelte dele i Arduino til deres
+            specifikke funktion.
+          </p>
+        </div>
+
+        <div>
+          <h3>Processen</h3>
+          <p>
+            Der var meget ideation, trial and error og
+            en masse feedback på problemer jeg havde,
+            eller ting jeg kunne gøre bedre.
+          </p>
+        </div>
+
+        <div>
+          <h3>Refleksion</h3>
+          <p>
+            <a href="pdf/computing.pdf"
+               target="_blank"
+               rel="noopener">
+              Læs rapporten som PDF
+            </a>
+          </p>
+        </div>
+
       </div>
     </details>
 
+    <!-- OUR WORLD -->
     <details>
-      <summary><strong>Our world</strong><small>Webudvikling, JavaScript · 2026</small></summary>
+      <summary>
+        <strong>Our world</strong>
+        <small>Webudvikling, JavaScript · 2026</small>
+      </summary>
+
       <div class="project">
+
         <video controls preload="metadata" playsinline>
           <source src="video/world.mp4" type="video/mp4">
           Din browser kan ikke afspille videoen.
         </video>
-        <div><h3>Projekted</h3><p>At skabe en visualisering af et cO2 udlednings problem.</p></div>
-        <div><h3>Min rolle</h3><p>Jeg fandt på opbygning af projekted, tog de creative beslutninger og hjalp med koding.</p></div>
-        <div><h3>Processen</h3><p>Processen for mig var enlig mest creativ. Jeg brugte meget tid på en masse ideer og lavet mange fejl hvilket gjorde vi ik havde så meget tid til kode, men endte med en historie vi var glade for.</p></div>
-        <div><h3>Resultatet</h3><p>En side om mine personlige reflektioner. <a href="pdf/reflektion.pdf" target="_blank" rel="noopener">Læs reflektion som PDF</a></p></div>
+
+        <div>
+          <h3>Projektet</h3>
+          <p>
+            At skabe en visualisering af et CO2-udledningsproblem.
+          </p>
+        </div>
+
+        <div>
+          <h3>Min rolle</h3>
+          <p>
+            Jeg fandt på opbygningen af projektet,
+            tog de kreative beslutninger og hjalp med kodning.
+          </p>
+        </div>
+
+        <div>
+          <h3>Processen</h3>
+          <p>
+            Processen for mig var egentlig mest kreativ.
+            Jeg brugte meget tid på en masse idéer og
+            lavede mange fejl, hvilket gjorde, at vi ikke
+            havde så meget tid til kode. Men vi endte
+            med en historie, vi var glade for.
+          </p>
+        </div>
+
+        <div>
+          <h3>Resultatet</h3>
+          <p>
+            En side om mine personlige refleksioner.
+            <a href="pdf/reflektion.pdf"
+               target="_blank"
+               rel="noopener">
+              Læs refleksion som PDF
+            </a>
+          </p>
+        </div>
+
       </div>
     </details>
+
+    <!-- NYT PROJEKT (kun tekst + PDF) -->
+    <details>
+      <summary>
+        <strong>Etnografisk Undersøgelse</strong>
+        <small>Interview, Workshops · 2026</small>
+      </summary>
+
+      <div class="project">
+
+        <div>
+          <h3>Projektet</h3>
+          <p>
+            En refleksion over vores designetnografiske projekt, hvor vi undersøgte, hvordan mennesker hilser på hinanden, og hvordan sociale relationer, omgivelser og personlig komfort påvirker hverdagens interaktioner. Rapporten beskriver vores arbejdsproces med autoetnografi, observationer, interviews, workshops og spekulativt design. Derudover reflekterer vi over vores metodiske valg, udfordringer og indsigter, samt hvordan vores oprindelige antagelser ændrede sig undervejs.
+          </p>
+        </div>
+
+        <div>
+          <h3>Rapport</h3>
+          <p>
+            <a href="pdf/Refleksionsrapport.pdf"
+               target="_blank"
+               rel="noopener">
+              Læs rapporten som PDF
+            </a>
+          </p>
+        </div>
+
+      </div>
+    </details>
+
   </section>
 
+  <!-- ABOUT ME -->
   <section id="om-mig">
     <h2>Om mig</h2>
-    <p style="max-width:40rem">Jeg studerer Digital Design og Interaktive Teknologier på IT-Universitetet i København og brænder for
-       at skabe digitale løsninger med fokus på brugeroplevelse og intuitivt design. Jeg interesserer mig for samspillet mellem design 
-       og teknologi og for, hvordan idéer kan omsættes til brugbare, interaktive produkter. Jeg arbejder blandt andet med Figma, prototyping 
-       og programmering og kan godt lide at eksperimentere med nye idéer og løsninger. <a href="pdf/english.pdf">Hent mit CV</a></p>
+
+    <p style="max-width:40rem">
+      Jeg har altid haft sindsyg meget intereste for teknologi, og hvordan man kan bruge det til at optimere ens verdag.
+      Dette er alt fra fysisk technologi, til software og apps. Det jeg dog finder mest interessant er, hvordan man kan
+      bruge de forskelige technologier, og sammentidig vidergive den viden til andre.
+    </p>
+
+    <p style="max-width:40rem; margin-top:1rem">
+      Som personlige interesser, har jeg altid været en ret stor gamer, det har ført
+      til jeg altid har fulgt med i det nyeste tech og hardware, for at bygge in comuter.
+      Dette førte til at jeg ville læse en uddannelse inden for it, så jeg kunne udforkse
+      det endnu mere
+    </p>
   </section>
 
+  <!-- CONTACT -->
   <section id="kontakt" class="contact">
     <h2>Kontakt</h2>
-    <p><a href="mailto:mathiesgames@gmail.com">mathiesgames@gmail.com</a></p>
-    <p><a href="https://www.linkedin.com/in/mathies-boubakar-torp-dicko-00649425a/">LinkedIn</a></p>
+
+    <p>
+      <a href="mailto:mathiesgames@gmail.com">
+        mathiesgames@gmail.com
+      </a>
+    </p>
+
+    <p>
+      <a href="https://www.linkedin.com/in/mathies-boubakar-torp-dicko-00649425a/">
+        LinkedIn
+      </a>
+    </p>
   </section>
 
-  <footer>© 2026 Mathies Dicko</footer>
+  <footer>
+    © 2026 Mathies Dicko
+  </footer>
+
 </main>
 </body>
 </html>
